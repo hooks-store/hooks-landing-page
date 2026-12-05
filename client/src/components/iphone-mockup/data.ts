@@ -307,7 +307,7 @@ export const CREATORS: Creator[] = [
         icon: 'patreon',
         url: '#',
         image:
-          '/images/digital-products/vip-community.png',
+          '/images/digital-products/vip-community.webp',
       },
     ],
   },
@@ -496,7 +496,7 @@ export const CREATORS: Creator[] = [
         icon: 'mail',
         url: '#',
         image:
-          '/images/digital-products/vip-community.png',
+          '/images/digital-products/vip-community.webp',
       },
     ],
   },
