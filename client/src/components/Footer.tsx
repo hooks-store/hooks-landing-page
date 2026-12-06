@@ -97,23 +97,25 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${contactEmail}`}
-              className="text-[#8A8F98] text-sm mt-4 inline-block hover:text-white transition-colors"
+              className="text-[#8A8F98] text-sm mt-1 py-3 inline-block hover:text-white transition-colors"
             >
               {copy.contactLabel}: {contactEmail}
             </a>
             {/* Social icons */}
-            <div className="flex justify-center gap-3 mt-6 md:justify-start">
+            <div className="flex justify-center mt-1.5 -mb-1.5 md:-ml-1.5 md:justify-start">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
-                  className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center text-[#8A8F98] text-xs hover:bg-white/10 hover:text-white hover:border-white/20 transition-[background-color,border-color,color,transform] duration-200 hover:scale-110"
+                  className="group flex h-11 w-11 items-center justify-center"
                   title={social.name}
                   aria-label={social.name}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <img src={social.icon} alt="" className="h-4 w-4 object-contain" />
+                  <span className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center text-[#8A8F98] text-xs group-hover:bg-white/10 group-hover:text-white group-hover:border-white/20 transition-[background-color,border-color,color,transform] duration-200 group-hover:scale-110">
+                    <img src={social.icon} alt="" className="h-4 w-4 object-contain" />
+                  </span>
                 </a>
               ))}
             </div>
@@ -140,7 +142,7 @@ export default function Footer() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-[#8A8F98] text-xs transition-colors hover:text-white"
+                className="-mx-2 -my-3.5 px-2 py-3.5 text-[#8A8F98] text-xs transition-colors hover:text-white"
               >
                 {item.label}
               </Link>

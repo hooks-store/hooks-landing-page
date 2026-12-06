@@ -488,9 +488,9 @@ const HOME_COPY = {
       ],
       cardOneTitle: 'Real-time global analytics, for free.',
       cardOneBody: 'Hooks keeps your profile accessible worldwide, whether you receive hundreds or millions of clicks. Everything runs smoothly and you can always see where your profile is being viewed.',
-      cardTwoTitle: 'Premium analytics animation loop.',
-      cardTwoBody: 'A polished live analytics canvas that complements your global stats view with richer motion and performance storytelling.',
-      frameTitle: 'Premium analytics animation',
+      cardTwoTitle: 'Premium analytics, visualized.',
+      cardTwoBody: 'A live analytics panel that complements your global stats with a stronger visual story.',
+      frameTitle: 'Premium analytics visualization',
     },
     tiktokStore: {
       eyebrow: 'Get more sales with',
@@ -1155,7 +1155,7 @@ export default function Home() {
 
               <a
                 href={REGISTER_URL}
-                className="button-shine button-shine-primary button-gradient-cta mt-8 inline-flex w-full sm:w-auto min-w-[164px] items-center justify-center bg-white text-black text-[15px] sm:text-[16px] font-semibold leading-tight px-6 sm:px-8 py-3 sm:py-3.5 rounded-full whitespace-normal sm:whitespace-nowrap transition-[background,color,box-shadow,scale] duration-200"
+                className="button-shine button-shine-primary button-gradient-cta mt-8 inline-flex w-full sm:w-auto min-h-11 min-w-[164px] items-center justify-center bg-white text-black text-[15px] sm:text-[16px] font-semibold leading-tight px-6 sm:px-8 py-3 sm:py-3.5 rounded-full whitespace-normal sm:whitespace-nowrap transition-[background,color,box-shadow,scale] duration-200"
               >
                 <span>{copy.finalCta.primaryCta}</span>
               </a>
@@ -1164,13 +1164,13 @@ export default function Home() {
                 <p className="text-[#FF624F]">✓ {copy.finalCta.trust1}</p>
                 <a
                   href="#tienda-optimizada-tiktok"
-                  className="text-[#D94B78] transition-colors duration-200 hover:text-[#E36A92] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94B78]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0A0A0A] rounded-sm"
+                  className="-my-3 py-3 text-[#D94B78] transition-colors duration-200 hover:text-[#E36A92] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94B78]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0A0A0A] rounded-sm"
                 >
                   ✓ {copy.finalCta.trust2}
                 </a>
                 <a
                   href="#tienda-optimizada-tiktok"
-                  className="text-[#5B4BFF] transition-colors duration-200 hover:text-[#7B6DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BFF]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0A0A0A] rounded-sm"
+                  className="-my-3 py-3 text-[#7B6DFF] transition-colors duration-200 hover:text-[#9A8FFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B4BFF]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0A0A0A] rounded-sm"
                 >
                   ✓ {copy.finalCta.trust3}
                 </a>
@@ -3234,6 +3234,7 @@ function GoogleMeetBrandIcon({ size = 14 }: { size?: number }) {
 }
 
 function AgendaScene({ accent, reduceMotion }: CoachingSceneProps) {
+  const { locale } = useLanguage();
   const slots = [
     { time: '09:30', duration: '30 min', booked: false },
     { time: '11:00', duration: '45 min', booked: true },
@@ -3253,7 +3254,7 @@ function AgendaScene({ accent, reduceMotion }: CoachingSceneProps) {
         <GoogleCalendarIcon size={13} />
         <span className="text-[10px] font-semibold text-white/90">Google Calendar</span>
         <span className="text-white/20 text-[10px]">·</span>
-        <span className="text-[10px] font-semibold text-[#22C55E]">Conectado</span>
+        <span className="text-[10px] font-semibold text-[#22C55E]">{locale === 'es' ? 'Conectado' : 'Connected'}</span>
         <div className="flex items-center gap-0.5 ml-1 pl-1.5 border-l border-white/[0.08]">
           <ZoomBrandIcon size={11} />
           <TeamsBrandIcon size={11} />
@@ -3304,7 +3305,7 @@ function AgendaScene({ accent, reduceMotion }: CoachingSceneProps) {
                   className="ml-auto inline-flex items-center rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide"
                   style={{ background: slotAccent, color: '#06140A' }}
                 >
-                  Reservado
+                  {locale === 'es' ? 'Reservado' : 'Booked'}
                 </motion.span>
               )}
             </motion.div>
@@ -3354,6 +3355,7 @@ function PaymentScene({ accent, reduceMotion }: CoachingSceneProps) {
 }
 
 function VideoCallScene({ accent, reduceMotion }: CoachingSceneProps) {
+  const { locale } = useLanguage();
   const tiles = [
     { initials: 'SM', live: true },
     { initials: 'JC', live: false },
@@ -3382,7 +3384,7 @@ function VideoCallScene({ accent, reduceMotion }: CoachingSceneProps) {
             animate={reduceMotion ? undefined : { opacity: [0.45, 1, 0.45] }}
             transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
           />
-          Conectada
+          {locale === 'es' ? 'Conectada' : 'Connected'}
         </span>
       </motion.div>
 
@@ -3461,10 +3463,12 @@ function VideoCallScene({ accent, reduceMotion }: CoachingSceneProps) {
 }
 
 function RemindersScene({ accent, reduceMotion }: CoachingSceneProps) {
+  const { locale } = useLanguage();
+  const isSpanish = locale === 'es';
   const reminders = [
-    { time: '24 h antes', msg: 'Recordatorio enviado', state: 'sent' as const },
-    { time: '1 h antes', msg: 'Tu sesión inicia pronto', state: 'sent' as const },
-    { time: '15 min', msg: 'Conéctate ahora', state: 'live' as const },
+    { time: isSpanish ? '24 h antes' : '24 h before', msg: isSpanish ? 'Recordatorio enviado' : 'Reminder sent', state: 'sent' as const },
+    { time: isSpanish ? '1 h antes' : '1 h before', msg: isSpanish ? 'Tu sesión inicia pronto' : 'Your session starts soon', state: 'sent' as const },
+    { time: '15 min', msg: isSpanish ? 'Conéctate ahora' : 'Join now', state: 'live' as const },
   ];
 
   return (
@@ -3520,6 +3524,7 @@ function RemindersScene({ accent, reduceMotion }: CoachingSceneProps) {
 }
 
 function ReviewsScene({ accent, reduceMotion }: CoachingSceneProps) {
+  const { locale } = useLanguage();
   return (
     <div className="h-full flex flex-col items-center justify-center gap-2 text-center px-3">
       <div className="flex items-center gap-1">
@@ -3550,7 +3555,7 @@ function ReviewsScene({ accent, reduceMotion }: CoachingSceneProps) {
         transition={{ delay: 0.45, duration: 0.4, ease: DIGITAL_PRODUCT_EASE }}
         className="text-[12px] leading-[1.35] text-white/85 italic"
       >
-        «Una sesión increíble, súper recomendada.»
+        {locale === 'es' ? '«Una sesión increíble, súper recomendada.»' : '“An incredible session, highly recommended.”'}
       </motion.p>
       <motion.div
         initial={reduceMotion ? false : { y: 8, opacity: 0 }}
@@ -3568,7 +3573,7 @@ function ReviewsScene({ accent, reduceMotion }: CoachingSceneProps) {
           decoding="async"
         />
         <span className="text-[11px] font-semibold text-white/85">María G.</span>
-        <span className="text-[10px] text-white/45">· hace 2 días</span>
+        <span className="text-[10px] text-white/45">· {locale === 'es' ? 'hace 2 días' : '2 days ago'}</span>
       </motion.div>
     </div>
   );
