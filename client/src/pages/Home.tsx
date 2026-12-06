@@ -4,7 +4,7 @@
  * orange accent (#E8930C), Inter font, magazine-scale typography.
  */
 
-import { lazy, Suspense, useState, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef, type ReactNode } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -101,13 +101,13 @@ const DIGITAL_PRODUCT_KIND_ICON: Record<DigitalProductKind, LucideIcon> = {
 };
 
 const DIGITAL_PRODUCT_KIND_IMAGE: Record<DigitalProductKind, string> = {
-  membership: '/images/digital-products/vip-community.png',
-  guide: '/images/digital-products/first-1000-investing.png',
-  masterclass: '/images/digital-products/conversational-english.png',
-  bundle: '/images/digital-products/mobile-photography-pack.png',
-  audio: '/images/digital-products/sleep-meditations.png',
-  service: '/images/digital-products/instagram-audit.png',
-  newsletter: '/images/digital-products/investment-letter.png',
+  membership: '/images/digital-products/vip-community.webp',
+  guide: '/images/digital-products/first-1000-investing.webp',
+  masterclass: '/images/digital-products/conversational-english.webp',
+  bundle: '/images/digital-products/mobile-photography-pack.webp',
+  audio: '/images/digital-products/sleep-meditations.webp',
+  service: '/images/digital-products/instagram-audit.webp',
+  newsletter: '/images/digital-products/investment-letter.webp',
 };
 
 const DIGITAL_PRODUCT_PREVIEW_COPY: Record<'en' | 'es', DigitalProductCopy> = {
@@ -747,7 +747,7 @@ export default function Home() {
   const heroRotatingPhrases = copy.hero.rotatingPhrases;
   const [heroPhraseIndex, setHeroPhraseIndex] = useState(0);
   const manifestoSectionRef = useRef<HTMLElement | null>(null);
-  const [manifestoScrollProgress, setManifestoScrollProgress] = useState(0);
+  const manifestoLineRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   useEffect(() => {
     setHeroPhraseIndex(0);
@@ -779,7 +779,32 @@ export default function Home() {
       const scrollDistance = rect.height + (start - end);
       const traveled = start - rect.top * 3;
       const nextProgress = Math.min(1, Math.max(0, traveled / Math.max(scrollDistance, 1)));
-      setManifestoScrollProgress(nextProgress);
+
+      // Written straight to the DOM so scrolling does not re-render the whole page.
+      const lineElements = manifestoLineRefs.current;
+      const segmentSize = 1 / Math.max(lineElements.length, 1);
+      lineElements.forEach((lineElement, index) => {
+        if (!lineElement) {
+          return;
+        }
+
+        const segmentProgress = (nextProgress - index * segmentSize) / segmentSize;
+        let strength = 0;
+
+        if (segmentProgress > 0 && segmentProgress < 1) {
+          const triangularProgress = segmentProgress <= 0.5
+            ? segmentProgress * 2
+            : (1 - segmentProgress) * 2;
+
+          // Smooths the highlight in/out while staying locked to scroll progress.
+          strength = triangularProgress * triangularProgress * (3 - 2 * triangularProgress);
+        }
+
+        const nextValue = String(strength);
+        if (lineElement.style.getPropertyValue('--line-highlight') !== nextValue) {
+          lineElement.style.setProperty('--line-highlight', nextValue);
+        }
+      });
     };
 
     const requestProgressUpdate = () => {
@@ -801,7 +826,7 @@ export default function Home() {
       window.removeEventListener('scroll', requestProgressUpdate);
       window.removeEventListener('resize', requestProgressUpdate);
     };
-  }, []);
+  }, [locale]);
 
   const manifestoHighlightLines = [
     copy.manifesto.line1,
@@ -809,22 +834,6 @@ export default function Home() {
     copy.manifesto.line3,
     copy.manifesto.line4,
   ];
-  const manifestoLineHighlightStrengths = manifestoHighlightLines.map((_, index) => {
-    const segmentSize = 1 / manifestoHighlightLines.length;
-    const segmentStart = index * segmentSize;
-    const segmentProgress = (manifestoScrollProgress - segmentStart) / segmentSize;
-
-    if (segmentProgress <= 0 || segmentProgress >= 1) {
-      return 0;
-    }
-
-    const triangularProgress = segmentProgress <= 0.5
-      ? segmentProgress * 2
-      : (1 - segmentProgress) * 2;
-
-    // Smooths the highlight in/out while staying locked to scroll progress.
-    return triangularProgress * triangularProgress * (3 - 2 * triangularProgress);
-  });
 
   const featureCards = [
     {
@@ -930,8 +939,10 @@ export default function Home() {
               {manifestoHighlightLines.map((line, index) => (
                 <span
                   key={`${locale}-manifesto-line-${index}`}
+                  ref={(element) => {
+                    manifestoLineRefs.current[index] = element;
+                  }}
                   className="manifesto-line-scroll"
-                  style={{ '--line-highlight': manifestoLineHighlightStrengths[index] } as CSSProperties}
                 >
                   {line}
                 </span>
@@ -1834,6 +1845,8 @@ function HeroBackgroundVideoLoop() {
   const [isCrossfading, setIsCrossfading] = useState(false);
   const [canPreloadNextVideo, setCanPreloadNextVideo] = useState(false);
   const [isWaitingForNextVideo, setIsWaitingForNextVideo] = useState(false);
+  const [isHeroInView, setIsHeroInView] = useState(true);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1902,6 +1915,24 @@ function HeroBackgroundVideoLoop() {
       }
     };
   }, [isMobile]);
+
+  // Stops the loop from playing and fetching the next clip once the hero is scrolled away.
+  useEffect(() => {
+    const element = containerRef.current;
+    if (!element || !('IntersectionObserver' in window)) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsHeroInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const advanceToNextVideo = () => {
     if (isCrossfading || isWaitingForNextVideoRef.current || HERO_BG_VIDEO_SOURCES.length <= 1) {
@@ -1989,6 +2020,12 @@ function HeroBackgroundVideoLoop() {
       return;
     }
 
+    if (!isHeroInView) {
+      clearAdvanceTimer();
+      activeVideoEl.pause();
+      return;
+    }
+
     safePlay(activeVideoEl);
     if (activeVideoEl.readyState >= 2) {
       setCanPreloadNextVideo(true);
@@ -2006,10 +2043,10 @@ function HeroBackgroundVideoLoop() {
     return () => {
       clearAdvanceTimer();
     };
-  }, [frontSlot, activeVideoIndex, isCrossfading, canPreloadNextVideo, isWaitingForNextVideo, canStartHeroVideo]);
+  }, [frontSlot, activeVideoIndex, isCrossfading, canPreloadNextVideo, isWaitingForNextVideo, canStartHeroVideo, isHeroInView]);
 
   useEffect(() => {
-    if (isCrossfading || !canStartHeroVideo || !canPreloadNextVideo) {
+    if (isCrossfading || !canStartHeroVideo || !canPreloadNextVideo || !isHeroInView) {
       return;
     }
 
@@ -2022,7 +2059,7 @@ function HeroBackgroundVideoLoop() {
     backVideoEl.pause();
     backVideoEl.currentTime = 0;
     backVideoEl.load();
-  }, [slotVideoIndices, frontSlot, isCrossfading, canPreloadNextVideo, canStartHeroVideo]);
+  }, [slotVideoIndices, frontSlot, isCrossfading, canPreloadNextVideo, canStartHeroVideo, isHeroInView]);
 
   useEffect(() => {
     const activeVideoEl = getVideoBySlot(frontSlot);
@@ -2055,13 +2092,14 @@ function HeroBackgroundVideoLoop() {
 
   const slotAVideo = HERO_BG_VIDEO_SOURCES[slotVideoIndices[0]];
   const slotBVideo = HERO_BG_VIDEO_SOURCES[slotVideoIndices[1]];
-  const slotAPreload = canStartHeroVideo && (frontSlot === 0 || canPreloadNextVideo) ? 'auto' : 'none';
-  const slotBPreload = canStartHeroVideo && (frontSlot === 1 || canPreloadNextVideo) ? 'auto' : 'none';
+  const canPreloadBackVideo = canPreloadNextVideo && isHeroInView;
+  const slotAPreload = canStartHeroVideo && (frontSlot === 0 || canPreloadBackVideo) ? 'auto' : 'none';
+  const slotBPreload = canStartHeroVideo && (frontSlot === 1 || canPreloadBackVideo) ? 'auto' : 'none';
   const slotALoop = frontSlot === 0 && isWaitingForNextVideo;
   const slotBLoop = frontSlot === 1 && isWaitingForNextVideo;
 
   return (
-    <div className="relative w-full h-full">
+    <div ref={containerRef} className="relative w-full h-full">
       <video
         ref={videoARef}
         src={slotAVideo.src}
