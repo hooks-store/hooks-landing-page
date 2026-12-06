@@ -30,20 +30,62 @@ const WorldMap = lazy(() => import('@/components/WorldMap'));
 
 type HeroBgVideo = {
   src: string;
+  // 540x720 centre crop of src for phones, which only show the middle of the frame.
+  mobileSrc: string;
+  // Same crop as AV1, used where the browser reports smooth decoding (mainly Android Chrome).
+  mobileAv1Src: string;
   poster?: string;
   mobileObjectPosition?: string;
 };
+const HERO_BG_VIDEO_MOBILE_AV1_TYPE = 'video/webm; codecs="av01.0.05M.08"';
 const HERO_BG_VIDEO_POSTER = '/images/hero/jumping-poster.jpg';
 const HERO_BG_VIDEO_SOURCES: HeroBgVideo[] = [
-  { src: '/videos/hero/jumping.mp4', poster: HERO_BG_VIDEO_POSTER },
-  { src: '/videos/hero/showcase.mp4' },
-  { src: '/videos/hero/girlstalkingtocamera.mp4' },
-  { src: '/videos/hero/guysdancing.mp4' },
-  { src: '/videos/hero/cooking.mp4' },
-  { src: '/videos/hero/tiktokgirlsdancing.mp4' },
-  { src: '/videos/hero/guyworkingout.mp4' },
-  { src: '/videos/hero/girlstalking.mp4' },
-  { src: '/videos/hero/gamer.mp4' },
+  {
+    src: '/videos/hero/jumping.mp4',
+    mobileSrc: '/videos/hero/mobile/jumping.mp4',
+    mobileAv1Src: '/videos/hero/mobile/jumping.webm',
+    poster: HERO_BG_VIDEO_POSTER,
+  },
+  {
+    src: '/videos/hero/showcase.mp4',
+    mobileSrc: '/videos/hero/mobile/showcase.mp4',
+    mobileAv1Src: '/videos/hero/mobile/showcase.webm',
+  },
+  {
+    src: '/videos/hero/girlstalkingtocamera.mp4',
+    mobileSrc: '/videos/hero/mobile/girlstalkingtocamera.mp4',
+    mobileAv1Src: '/videos/hero/mobile/girlstalkingtocamera.webm',
+  },
+  {
+    src: '/videos/hero/guysdancing.mp4',
+    mobileSrc: '/videos/hero/mobile/guysdancing.mp4',
+    mobileAv1Src: '/videos/hero/mobile/guysdancing.webm',
+  },
+  {
+    src: '/videos/hero/cooking.mp4',
+    mobileSrc: '/videos/hero/mobile/cooking.mp4',
+    mobileAv1Src: '/videos/hero/mobile/cooking.webm',
+  },
+  {
+    src: '/videos/hero/tiktokgirlsdancing.mp4',
+    mobileSrc: '/videos/hero/mobile/tiktokgirlsdancing.mp4',
+    mobileAv1Src: '/videos/hero/mobile/tiktokgirlsdancing.webm',
+  },
+  {
+    src: '/videos/hero/guyworkingout.mp4',
+    mobileSrc: '/videos/hero/mobile/guyworkingout.mp4',
+    mobileAv1Src: '/videos/hero/mobile/guyworkingout.webm',
+  },
+  {
+    src: '/videos/hero/girlstalking.mp4',
+    mobileSrc: '/videos/hero/mobile/girlstalking.mp4',
+    mobileAv1Src: '/videos/hero/mobile/girlstalking.webm',
+  },
+  {
+    src: '/videos/hero/gamer.mp4',
+    mobileSrc: '/videos/hero/mobile/gamer.mp4',
+    mobileAv1Src: '/videos/hero/mobile/gamer.webm',
+  },
 ];
 const HERO_BG_VIDEO_MAX_DURATION_MS = 4000;
 const HERO_BG_VIDEO_CROSSFADE_MS = 550;
@@ -1846,6 +1888,7 @@ function HeroBackgroundVideoLoop() {
   const [canPreloadNextVideo, setCanPreloadNextVideo] = useState(false);
   const [isWaitingForNextVideo, setIsWaitingForNextVideo] = useState(false);
   const [isHeroInView, setIsHeroInView] = useState(true);
+  const [canPlayMobileAv1, setCanPlayMobileAv1] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
@@ -1915,6 +1958,37 @@ function HeroBackgroundVideoLoop() {
       }
     };
   }, [isMobile]);
+
+  // Phones get the AV1 clips only when the browser says it can decode them smoothly; otherwise H.264.
+  useEffect(() => {
+    const mediaCapabilities = navigator.mediaCapabilities;
+    if (!mediaCapabilities?.decodingInfo) {
+      return undefined;
+    }
+
+    let isCancelled = false;
+    mediaCapabilities
+      .decodingInfo({
+        type: 'file',
+        video: {
+          contentType: HERO_BG_VIDEO_MOBILE_AV1_TYPE,
+          width: 540,
+          height: 720,
+          bitrate: 800_000,
+          framerate: 60,
+        },
+      })
+      .then((info) => {
+        if (!isCancelled && info.supported && info.smooth) {
+          setCanPlayMobileAv1(true);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   // Stops the loop from playing and fetching the next clip once the hero is scrolled away.
   useEffect(() => {
@@ -2092,6 +2166,12 @@ function HeroBackgroundVideoLoop() {
 
   const slotAVideo = HERO_BG_VIDEO_SOURCES[slotVideoIndices[0]];
   const slotBVideo = HERO_BG_VIDEO_SOURCES[slotVideoIndices[1]];
+  const getVideoSrc = (video: HeroBgVideo) => {
+    if (!isMobile) {
+      return video.src;
+    }
+    return canPlayMobileAv1 ? video.mobileAv1Src : video.mobileSrc;
+  };
   const canPreloadBackVideo = canPreloadNextVideo && isHeroInView;
   const slotAPreload = canStartHeroVideo && (frontSlot === 0 || canPreloadBackVideo) ? 'auto' : 'none';
   const slotBPreload = canStartHeroVideo && (frontSlot === 1 || canPreloadBackVideo) ? 'auto' : 'none';
@@ -2102,7 +2182,7 @@ function HeroBackgroundVideoLoop() {
     <div ref={containerRef} className="relative w-full h-full">
       <video
         ref={videoARef}
-        src={slotAVideo.src}
+        src={getVideoSrc(slotAVideo)}
         poster={slotAVideo.poster}
         className="absolute inset-0 w-full h-full object-cover transition-opacity ease-out"
         style={{
@@ -2125,7 +2205,7 @@ function HeroBackgroundVideoLoop() {
 
       <video
         ref={videoBRef}
-        src={slotBVideo.src}
+        src={getVideoSrc(slotBVideo)}
         poster={slotBVideo.poster}
         className="absolute inset-0 w-full h-full object-cover transition-opacity ease-out"
         style={{
