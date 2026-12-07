@@ -133,32 +133,33 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             {
               title: "",
               paragraphs: [
-                "hooks.store no es el vendedor del Contenido, sino un intermediario comercial que actúa en nombre del Creador según el contrato de mandato descrito más adelante.",
+                "hooks.store es el vendedor del Contenido del Creador que se compra a través de la Plataforma. El Usuario compra a hooks.store, paga a hooks.store y el cargo aparece en su extracto a nombre de Hooks. El Creador crea el contenido y lo entrega al Usuario.",
               ],
             },
           ],
         },
         {
-          title: "3. Naturaleza Jurídica: Contrato de Mandato Comercial",
+          title: "3. Naturaleza Jurídica: hooks.store como Vendedor",
           paragraphs: [
-            "El Creador autoriza expresamente a hooks.store a actuar como mandatario comercial, con facultades para:",
+            "El Creador encarga a hooks.store la venta del Contenido del Creador a los Usuarios a través de la Plataforma. En virtud de este acuerdo:",
           ],
           items: [
-            "a) Cobrar los importes de las ventas realizadas a través de la Plataforma en nombre y por cuenta del Creador.",
-            "b) Recibir, custodiar temporalmente y distribuir los fondos resultantes de dichas ventas, descontando previamente las comisiones aplicables.",
-            "c) Emitir facturas y comprobantes de pago a los Usuarios finales en nombre del Creador, cuando corresponda.",
+            "a) hooks.store vende el Contenido del Creador al Usuario en nombre propio y cobra el precio como ingreso propio.",
+            'b) Por cada venta completada, hooks.store debe al Creador el precio de venta menos las tarifas descritas en la sección 5 ("Ganancias").',
+            "c) hooks.store envía al Usuario la confirmación de compra y gestiona las solicitudes de reembolso y las disputas de pago. Los Usuarios pueden escribir a support@hooks.store.",
           ],
           subsections: [
             {
               title: "",
               paragraphs: [
-                "hooks.store no adquiere la titularidad de los productos o servicios vendidos ni asume la relación contractual entre el Creador y el Usuario final.",
-                "El Creador es el único responsable de:",
+                "hooks.store no custodia fondos por cuenta del Creador ni del Usuario. El Creador conserva la titularidad de su contenido, según la sección 7.",
+                "El Creador es responsable de:",
               ],
               items: [
                 "La legalidad, calidad y veracidad de su contenido.",
-                "El cumplimiento de las obligaciones fiscales y tributarias derivadas de sus ventas.",
-                "El cumplimiento de las leyes locales aplicables (protección al consumidor, propiedad intelectual, comercio electrónico, etc.).",
+                "La entrega del contenido y de los servicios vendidos, como consultas, cursos y membresías.",
+                "Los impuestos aplicables a las Ganancias que recibe de hooks.store.",
+                "El cumplimiento de las leyes locales aplicables a su actividad (protección al consumidor, propiedad intelectual, comercio electrónico, etc.).",
               ],
             },
           ],
@@ -171,9 +172,9 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           ],
           items: [
             "Nombre completo y país de residencia.",
-            "Documento de identidad (imagen).",
+            "Documento de identidad (imagen) y una foto del Creador sosteniéndolo.",
             "Dirección de residencia.",
-            "Datos bancarios (IBAN, SWIFT o cuentas locales).",
+            "Datos de cobro (cuenta bancaria, Payoneer o billetera de criptomonedas).",
           ],
           subsections: [
             {
@@ -190,32 +191,35 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             {
               title: "5.1 Procesamiento de pagos",
               paragraphs: [
-                "hooks.store utiliza proveedores externos de pago, dependiendo del país y del método de cobro o retiro. El procesamiento de pagos se rige también por los términos y políticas de cada proveedor. Los fondos obtenidos por las ventas realizadas desde su tienda de creador, estarán disponibles después de 15 días para ser retirados.",
+                "hooks.store cobra al Usuario cada compra mediante proveedores externos de pago, como Stripe para pagos con tarjeta y un proveedor de pagos con criptomonedas. El procesamiento de pagos se rige también por los términos y políticas de cada proveedor. Los precios de la tienda y los saldos de los Creadores se expresan en dólares estadounidenses (USD).",
               ],
             },
             {
-              title: "5.2 Comisiones de hooks.store",
+              title: "5.2 Tarifas de hooks.store",
               paragraphs: [
-                "hooks.store retendrá automáticamente una comisión de servicio sobre cada transacción procesada. El porcentaje y las tarifas aplicables se detallan a continuación:",
+                "hooks.store se queda con una tarifa por cada venta. La tarifa es el porcentaje por transacción del plan del Creador más un importe fijo por pedido. Los costes de procesamiento de pagos están incluidos en esta tarifa.",
               ],
               items: [
-                "9,99% + 0,5 USD por cada transacción de venta realizada en Dólares",
-                "9,99% + 0,5 EUR por cada transacción de venta realizada en Euros",
+                "Plan Free: 9,9% + 0,50 USD por pedido.",
+                "Plan Pro: 7,9% + 0,50 USD por pedido.",
+                "Plan Growth: 2,9% + 0,50 USD por pedido.",
               ],
             },
             {
-              title: "5.3 Custodia y liquidación",
+              title: "5.3 Ganancias del Creador",
               paragraphs: [
-                "Los fondos cobrados por hooks.store se mantendrán en custodia temporal hasta su liquidación al Creador, descontando las comisiones aplicables y gastos de procesamiento.",
+                "Las Ganancias son un importe que hooks.store debe al Creador en virtud de estos Términos y se muestran como saldo en la cuenta del Creador. Las Ganancias de una venta están disponibles para retiro 14 días después de la compra. El saldo solo puede retirarse a los datos de cobro del propio Creador; no puede transferirse a otras personas ni usarse para hacer compras.",
+                "Si una venta se reembolsa o se pierde una disputa de pago, las Ganancias de esa venta se cancelan y hooks.store podrá descontarlas del saldo del Creador.",
               ],
             },
             {
               title: "5.4 Pagos a Creadores (Payouts)",
               paragraphs: [
-                "Los pagos a Creadores se realizarán mediante transferencia bancaria o plataformas de payout compatibles, una vez cumplidos los requisitos de verificación y umbrales mínimos. Los tiempos de acreditación pueden variar según el país, banco o proveedor. hooks.store no se hace responsable de retrasos o costos asociados a transferencias internacionales o rutas SWIFT.",
+                "Los pagos a Creadores se realizan por transferencia bancaria, Payoneer o criptomonedas, a los datos guardados en el perfil del Creador, una vez cumplidos los requisitos de verificación y umbrales mínimos. Cada solicitud de retiro incluye todo el saldo disponible y suele procesarse en un plazo de 2 a 5 días hábiles. La transferencia bancaria no está disponible en todos los países. Los tiempos de acreditación pueden variar según el país, banco o proveedor. hooks.store no se hace responsable de retrasos o costos asociados a transferencias internacionales o rutas SWIFT.",
               ],
               items: [
-                "Cantidad mínima a retirar: 50 USD (costes de transacción aplicables)",
+                "Cantidad mínima a retirar: 50 USD.",
+                "Tarifa de retiro: 7,50 USD de 50 a 99,99 USD; 6,00 USD de 100 a 150,99 USD; 5,00 USD de 151 a 199,99 USD; 3% a partir de 200 USD.",
                 "hooks.store no se hace responsable por comisiones o retenciones aplicadas por el banco de la cuenta de destino del creador.",
               ],
             },
@@ -242,19 +246,19 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
         {
           title: "7. Propiedad Intelectual",
           paragraphs: [
-            "El Creador conserva la titularidad sobre su Contenido. Al subirlo a la Plataforma, otorga a hooks.store una licencia no exclusiva, mundial y gratuita para alojar, distribuir y mostrar dicho contenido con el único fin de operar los Servicios.",
+            "El Creador conserva la titularidad sobre su Contenido. Al subirlo a la Plataforma, otorga a hooks.store una licencia no exclusiva, mundial y gratuita para alojar, distribuir, mostrar y vender dicho contenido a los Usuarios a través de la Plataforma, con el único fin de operar los Servicios.",
             "hooks.store y su logotipo son marcas registradas. Queda prohibido su uso sin autorización expresa.",
           ],
         },
         {
           title: "8. Limitación de Responsabilidad",
           paragraphs: [
-            "hooks.store actúa únicamente como intermediario tecnológico y financiero.",
-            "No garantiza:",
+            "hooks.store vende el Contenido del Creador tal como lo proporciona el Creador, que es quien lo crea y lo entrega.",
+            "En la medida permitida por la ley, no garantiza:",
           ],
           items: [
-            "La legalidad o calidad del contenido ofrecido por los Creadores.",
-            "El cumplimiento de las obligaciones entre Creadores y Usuarios.",
+            "La calidad o veracidad del contenido creado por los Creadores.",
+            "Que el Contenido del Creador produzca un resultado concreto para el Usuario.",
             "La ausencia de interrupciones o errores en el servicio.",
           ],
           subsections: [
@@ -611,32 +615,33 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             {
               title: "",
               paragraphs: [
-                "hooks.store is not the seller of the Content, but a commercial intermediary acting on behalf of the Creator under the mandate agreement described below.",
+                "hooks.store is the seller of the Creator Content purchased through the Platform. The User buys from hooks.store, pays hooks.store, and the charge appears on the User's statement under the name Hooks. The Creator creates the content and delivers it to the User.",
               ],
             },
           ],
         },
         {
-          title: "3. Legal Nature: Commercial Mandate Agreement",
+          title: "3. Legal Nature: hooks.store as Seller",
           paragraphs: [
-            "The Creator expressly authorizes hooks.store to act as a commercial agent, with authority to:",
+            "The Creator appoints hooks.store to sell the Creator Content to Users through the Platform. Under this arrangement:",
           ],
           items: [
-            "a) Collect the amounts from sales made through the Platform in the name and on behalf of the Creator.",
-            "b) Receive, temporarily hold, and distribute the funds resulting from those sales, after deducting the applicable commissions.",
-            "c) Issue invoices and payment receipts to end Users in the name of the Creator, where applicable.",
+            "a) hooks.store sells the Creator Content to the User in its own name and collects the price as its own revenue.",
+            'b) For each completed sale, hooks.store owes the Creator the sale price less the fees described in section 5 ("Earnings").',
+            "c) hooks.store sends the User the purchase confirmation and handles refund requests and payment disputes. Users can write to support@hooks.store.",
           ],
           subsections: [
             {
               title: "",
               paragraphs: [
-                "hooks.store does not acquire ownership of the products or services sold and does not assume the contractual relationship between the Creator and the end User.",
-                "The Creator is solely responsible for:",
+                "hooks.store does not hold funds on behalf of the Creator or the User. The Creator keeps ownership of their content, as set out in section 7.",
+                "The Creator is responsible for:",
               ],
               items: [
                 "The legality, quality, and accuracy of their content.",
-                "Compliance with tax obligations arising from their sales.",
-                "Compliance with applicable local laws (consumer protection, intellectual property, electronic commerce, etc.).",
+                "Delivering the content and services sold, such as consultations, courses, and memberships.",
+                "The taxes that apply to the Earnings they receive from hooks.store.",
+                "Compliance with the local laws that apply to their activity (consumer protection, intellectual property, electronic commerce, etc.).",
               ],
             },
           ],
@@ -649,9 +654,9 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           ],
           items: [
             "Full name and country of residence.",
-            "Identity document (image).",
+            "Identity document (image) and a photo of the Creator holding it.",
             "Residential address.",
-            "Bank details (IBAN, SWIFT, or local accounts).",
+            "Payout details (bank account, Payoneer, or cryptocurrency wallet).",
           ],
           subsections: [
             {
@@ -668,32 +673,35 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             {
               title: "5.1 Payment processing",
               paragraphs: [
-                "hooks.store uses external payment providers depending on the country and the collection or withdrawal method. Payment processing is also governed by each provider's terms and policies. Funds obtained from sales made from the creator's store will be available for withdrawal after 15 days.",
+                "hooks.store charges the User for each purchase using external payment providers, such as Stripe for card payments and a cryptocurrency payment provider. Payment processing is also governed by each provider's terms and policies. Store prices and Creator balances are in US Dollars (USD).",
               ],
             },
             {
-              title: "5.2 hooks.store commissions",
+              title: "5.2 hooks.store fees",
               paragraphs: [
-                "hooks.store will automatically retain a service commission on each processed transaction. The applicable percentage and fees are detailed below:",
+                "hooks.store keeps a fee on each sale. The fee is the transaction percentage of the Creator's plan plus a fixed amount per order. Payment processing costs are included in this fee.",
               ],
               items: [
-                "9.99% + 0.5 USD for each sale transaction made in Dollars.",
-                "9.99% + 0.5 EUR for each sale transaction made in Euros.",
+                "Free plan: 9.9% + 0.50 USD per order.",
+                "Pro plan: 7.9% + 0.50 USD per order.",
+                "Growth plan: 2.9% + 0.50 USD per order.",
               ],
             },
             {
-              title: "5.3 Custody and settlement",
+              title: "5.3 Creator Earnings",
               paragraphs: [
-                "The funds collected by hooks.store will be held in temporary custody until settlement to the Creator, after deducting applicable commissions and processing expenses.",
+                "Earnings are an amount hooks.store owes the Creator under these Terms, shown as a balance in the Creator's account. Earnings from a sale become available for withdrawal 14 days after the purchase. The balance can only be withdrawn to the Creator's own payout details; it cannot be transferred to other people or used to make purchases.",
+                "If a sale is refunded or a payment dispute is lost, the Earnings for that sale are cancelled and hooks.store may deduct them from the Creator's balance.",
               ],
             },
             {
               title: "5.4 Payments to Creators (Payouts)",
               paragraphs: [
-                "Payments to Creators will be made by bank transfer or compatible payout platforms once verification requirements and minimum thresholds have been met. Crediting times may vary by country, bank, or provider. hooks.store is not responsible for delays or costs associated with international transfers or SWIFT routes.",
+                "Payments to Creators are made by bank transfer, Payoneer, or cryptocurrency, to the details saved in the Creator's profile, once verification requirements and minimum thresholds have been met. A withdrawal request covers the full available balance and is usually processed within 2 to 5 business days. Bank transfer is not available in every country. Crediting times may vary by country, bank, or provider. hooks.store is not responsible for delays or costs associated with international transfers or SWIFT routes.",
               ],
               items: [
-                "Minimum withdrawal amount: 50 USD (applicable transaction costs).",
+                "Minimum withdrawal amount: 50 USD.",
+                "Withdrawal fee: 7.50 USD for 50 to 99.99 USD; 6.00 USD for 100 to 150.99 USD; 5.00 USD for 151 to 199.99 USD; 3% for 200 USD or more.",
                 "hooks.store is not responsible for fees or withholdings applied by the bank of the creator's destination account.",
               ],
             },
@@ -720,19 +728,19 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
         {
           title: "7. Intellectual Property",
           paragraphs: [
-            "The Creator retains ownership of their Content. By uploading it to the Platform, they grant hooks.store a non-exclusive, worldwide, royalty-free license to host, distribute, and display that content solely for the purpose of operating the Services.",
+            "The Creator retains ownership of their Content. By uploading it to the Platform, they grant hooks.store a non-exclusive, worldwide, royalty-free license to host, distribute, display, and sell that content to Users through the Platform, solely for the purpose of operating the Services.",
             "hooks.store and its logo are registered trademarks. Their use without express authorization is prohibited.",
           ],
         },
         {
           title: "8. Limitation of Liability",
           paragraphs: [
-            "hooks.store acts solely as a technological and financial intermediary.",
-            "It does not guarantee:",
+            "hooks.store sells the Creator Content as supplied by the Creator, who creates it and delivers it.",
+            "To the extent permitted by law, it does not guarantee:",
           ],
           items: [
-            "The legality or quality of the content offered by Creators.",
-            "Fulfillment of obligations between Creators and Users.",
+            "The quality or accuracy of the content created by Creators.",
+            "That the Creator Content will produce any particular result for the User.",
             "The absence of interruptions or errors in the service.",
           ],
           subsections: [
