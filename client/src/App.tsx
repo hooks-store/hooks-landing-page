@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
-import AnalyticsConsent from "./components/AnalyticsConsent";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -89,7 +88,6 @@ function App() {
         >
           <ScrollToTop />
           <Router />
-          <AnalyticsConsent />
         </ThemeProvider>
       </ErrorBoundary>
     </LanguageProvider>

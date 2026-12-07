@@ -1,8 +1,6 @@
 const ANALYTICS_SCRIPT_ID = "umami-analytics-script";
 const GTM_SCRIPT_ID = "google-tag-manager-script";
 const GTM_ID = "GTM-5XWW96PG";
-const GA_MEASUREMENT_ID = "G-RYS7LXPPL5";
-const CONSENT_COOKIE = "hooks_analytics_consent";
 const ANALYTICS_START_DELAY_MS = 7000;
 
 const analyticsEndpoint = import.meta.env.VITE_ANALYTICS_ENDPOINT;
@@ -81,26 +79,7 @@ function initGoogleTagManager() {
   document.head.appendChild(script);
 }
 
-export function getAnalyticsConsent() {
-  return document.cookie.split("; ").find(cookie => cookie.startsWith(`${CONSENT_COOKIE}=`))
-    ?.slice(CONSENT_COOKIE.length + 1);
-}
-
-export function setAnalyticsConsent(consent: "granted" | "denied") {
-  const wasGranted = getAnalyticsConsent() === "granted";
-  document.cookie = `${CONSENT_COOKIE}=${consent}; Domain=hooks.store; Path=/; Max-Age=15552000; SameSite=Lax; Secure`;
-
-  if (consent === "granted" && getAnalyticsConsent() === "granted") {
-    initGoogleTagManager();
-  } else if (wasGranted && consent === "denied") {
-    Reflect.set(window, `ga-disable-${GA_MEASUREMENT_ID}`, true);
-    window.location.reload();
-  }
-}
-
-export const analyticsConsentAvailable = window.location.hostname === "hooks.store";
-
-if (analyticsConsentAvailable && getAnalyticsConsent() === "granted") {
+if (window.location.hostname === "hooks.store") {
   initGoogleTagManager();
 }
 
