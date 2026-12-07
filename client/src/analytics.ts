@@ -66,7 +66,10 @@ function initGoogleTagManager() {
 
   const win = window as WindowWithDataLayer;
   win.dataLayer = win.dataLayer || [];
-  win.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  win.dataLayer.push(
+    { "gtm.start": new Date().getTime(), event: "gtm.js" },
+    { event: "hooks_analytics_ready" },
+  );
 
   const script = document.createElement("script");
   script.id = GTM_SCRIPT_ID;
@@ -76,8 +79,11 @@ function initGoogleTagManager() {
   document.head.appendChild(script);
 }
 
+if (window.location.hostname === "hooks.store") {
+  initGoogleTagManager();
+}
+
 runAfterPageLoad(() => {
   initPosthog();
   initUmami();
-  initGoogleTagManager();
 });
