@@ -51,6 +51,7 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             "Información de verificación KYC: documento de identidad, dirección.",
             "Información financiera: datos bancarios para pagos.",
             "Información de uso: cómo interactúas con la plataforma.",
+            "Información sobre asistentes de IA conectados: qué asistentes conecta un creador a su cuenta, los permisos que elige y un registro de lo que hace cada asistente.",
           ],
         },
         {
@@ -69,16 +70,58 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           items: [
             "Proveedores de servicios de pago (Stripe).",
             "Autoridades legales cuando sea requerido por ley.",
+            "Los asistentes de IA que un creador conecta a su cuenta y las empresas que los ofrecen (ver sección 5).",
           ],
         },
         {
-          title: "5. Seguridad",
+          title: "5. Asistentes de IA Conectados por Creadores",
+          paragraphs: [
+            "Donde esta función esté disponible, los creadores pueden conectar un asistente de IA a su cuenta de Hooks, como Claude (Anthropic), ChatGPT (OpenAI), Perplexity (Perplexity AI) o un asistente de programación en su propia computadora. Un asistente solo se conecta si el creador lo aprueba con su sesión iniciada. El creador elige qué puede leer o cambiar, puede modificar esos permisos en su cuenta y puede desconectarlo en cualquier momento.",
+            "Cuando un asistente conectado pide información, la enviamos, por indicación del creador, a ese asistente y a la empresa que lo ofrece. Esa empresa trata la información según sus propios términos y su propia política de privacidad. Si le compras a un creador o eres miembro de su membresía VIP, esto puede incluir información sobre ti, como se describe a continuación.",
+          ],
+          subsections: [
+            {
+              title: "5.1 Información que puede recibir un asistente",
+              paragraphs: [
+                "Según lo que permita el creador y las funciones que estén disponibles, puede incluir:",
+              ],
+              items: [
+                "Sobre el creador: su perfil, contenido, productos, planes, mensajes a miembros, estadísticas y ganancias.",
+                "Sobre los miembros VIP: su nombre, el estado, el plan y las fechas de su membresía, los importes de sus pagos y sus comentarios, tal como los escribieron.",
+                "Sobre los compradores: su nombre, pedidos, historial de compras y reservas.",
+              ],
+            },
+            {
+              title: "5.2 Datos de contacto y otros límites",
+              items: [
+                "Compradores: su email, su teléfono y sus respuestas a las preguntas del creador al comprar no se envían, salvo que el creador active un permiso aparte para ello, cuando esté disponible. Ese permiso está desactivado por defecto.",
+                "Miembros VIP: su email y su teléfono no se envían como parte de su membresía. Si un miembro también compra en la tienda del creador, a esa compra se le aplica la regla de los compradores.",
+                "Los datos para recibir pagos, las contraseñas, los documentos de identidad y los datos de tarjetas nunca se envían a los asistentes.",
+              ],
+            },
+            {
+              title: "5.3 Registros que conservamos",
+              paragraphs: [
+                "Conservamos un registro de cada conexión, de sus permisos y de cada acción que solicita un asistente, con la fecha y hora, el resultado y, a veces, una descripción breve, como el título de una publicación. El creador puede ver la actividad reciente en su cuenta.",
+              ],
+            },
+            {
+              title: "5.4 Tus opciones y responsabilidades",
+              paragraphs: [
+                "Si eres creador, tú decides qué asistentes conectar y qué pueden recibir, incluida la información sobre tus compradores y miembros. Antes de conectar uno, revisa los términos y la política de privacidad de la empresa que lo ofrece, y asegúrate de que tu uso de esa información cumple las leyes que se te aplican. Al desconectar un asistente dejamos de enviarle información, pero no se elimina la que ya se envió.",
+                "Si eres comprador o miembro, puedes preguntarle al creador si usa un asistente conectado, o escribirnos a la dirección de la sección 10 si tienes preguntas sobre tu información.",
+              ],
+            },
+          ],
+        },
+        {
+          title: "6. Seguridad",
           paragraphs: [
             "Implementamos medidas de seguridad técnicas y organizativas para proteger tu información, incluyendo encriptación SSL y almacenamiento seguro.",
           ],
         },
         {
-          title: "6. Tus Derechos (RGPD)",
+          title: "7. Tus Derechos (RGPD)",
           paragraphs: ["Tienes derecho a:"],
           items: [
             "Acceder a tus datos personales.",
@@ -89,19 +132,19 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           ],
         },
         {
-          title: "7. Cookies",
+          title: "8. Cookies",
           paragraphs: [
             "Utilizamos cookies para mejorar tu experiencia. Puedes configurar tu navegador para rechazar cookies, aunque esto puede afectar la funcionalidad del sitio.",
           ],
         },
         {
-          title: "8. Cambios a esta Política",
+          title: "9. Cambios a esta Política",
           paragraphs: [
             "Podemos actualizar esta política periódicamente. Te notificaremos sobre cambios significativos.",
           ],
         },
         {
-          title: "9. Contacto",
+          title: "10. Contacto",
           paragraphs: ["Para consultas sobre privacidad:"],
           items: ["Email: privacy@hooks.store", "hooks.store - Dublin, Irlanda"],
         },
@@ -533,6 +576,7 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             "KYC verification information: identity document, address.",
             "Financial information: bank details for payments.",
             "Usage information: how you interact with the platform.",
+            "Connected AI assistant information: which assistants a creator connects to their account, the permissions they choose, and a record of what each assistant does.",
           ],
         },
         {
@@ -551,16 +595,58 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           items: [
             "Payment service providers (Stripe).",
             "Legal authorities when required by law.",
+            "The AI assistants a creator connects to their account, and the companies that provide them (see section 5).",
           ],
         },
         {
-          title: "5. Security",
+          title: "5. AI Assistants Connected by Creators",
+          paragraphs: [
+            "Where this feature is available, creators can connect an AI assistant to their Hooks account, such as Claude (Anthropic), ChatGPT (OpenAI), Perplexity (Perplexity AI), or a coding assistant on their own computer. An assistant is connected only if the creator approves it while signed in. The creator chooses what it may read or change, can edit those permissions in their account, and can disconnect it at any time.",
+            "When a connected assistant asks for information, we send it, at the creator's direction, to that assistant and the company that provides it. That company handles the information under its own terms and privacy policy. If you buy from a creator or are a member of their VIP membership, this may include information about you, as described below.",
+          ],
+          subsections: [
+            {
+              title: "5.1 Information an assistant may receive",
+              paragraphs: [
+                "Depending on what the creator allows and which features are available, this may include:",
+              ],
+              items: [
+                "About the creator: their profile, content, products, plans, messages to members, statistics, and earnings.",
+                "About VIP members: their name, their membership status, plan, and dates, their payment amounts, and their comments, as they wrote them.",
+                "About buyers: their name, orders, purchase history, and bookings.",
+              ],
+            },
+            {
+              title: "5.2 Contact details and other limits",
+              items: [
+                "Buyers: their email, phone number, and answers to the creator's checkout questions are not sent unless the creator turns on a separate permission for this, where available. That permission is off by default.",
+                "VIP members: their email and phone number are not sent as part of their membership. If a member also buys from the creator's store, the rule for buyers applies to that purchase.",
+                "Payout details, passwords, identity documents, and card details are never sent to assistants.",
+              ],
+            },
+            {
+              title: "5.3 Records we keep",
+              paragraphs: [
+                "We keep a record of each connection, its permissions, and each action an assistant requests, with the date and time, the result, and sometimes a short description, such as the title of a post. The creator can see recent activity in their account.",
+              ],
+            },
+            {
+              title: "5.4 Your choices and responsibilities",
+              paragraphs: [
+                "If you are a creator, you decide which assistants to connect and what they may receive, including information about your buyers and members. Before you connect one, review the terms and privacy policy of the company that provides it, and make sure your use of that information complies with the laws that apply to you. Disconnecting an assistant stops us from sending it information, but does not delete what was already sent.",
+                "If you are a buyer or member, you can ask the creator whether they use a connected assistant, or write to us at the address in section 10 with questions about your information.",
+              ],
+            },
+          ],
+        },
+        {
+          title: "6. Security",
           paragraphs: [
             "We implement technical and organizational security measures to protect your information, including SSL encryption and secure storage.",
           ],
         },
         {
-          title: "6. Your Rights (GDPR)",
+          title: "7. Your Rights (GDPR)",
           paragraphs: ["You have the right to:"],
           items: [
             "Access your personal data.",
@@ -571,19 +657,19 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           ],
         },
         {
-          title: "7. Cookies",
+          title: "8. Cookies",
           paragraphs: [
             "We use cookies to improve your experience. You can configure your browser to reject cookies, although this may affect site functionality.",
           ],
         },
         {
-          title: "8. Changes to this Policy",
+          title: "9. Changes to this Policy",
           paragraphs: [
             "We may update this policy periodically. We will notify you of significant changes.",
           ],
         },
         {
-          title: "9. Contact",
+          title: "10. Contact",
           paragraphs: ["For privacy inquiries:"],
           items: ["Email: privacy@hooks.store", "hooks.store - Dublin, Ireland"],
         },
