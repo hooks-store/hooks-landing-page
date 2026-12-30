@@ -77,7 +77,7 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           title: "5. Asistentes de IA Conectados por Creadores",
           paragraphs: [
             "Donde esta función esté disponible, los creadores pueden conectar un asistente de IA a su cuenta de Hooks, como Claude (Anthropic), ChatGPT (OpenAI), Perplexity (Perplexity AI) o un asistente de programación en su propia computadora. Un asistente solo se conecta si el creador lo aprueba con su sesión iniciada. El creador elige qué puede leer o cambiar, puede modificar esos permisos en su cuenta y puede desconectarlo en cualquier momento.",
-            "Cuando un asistente conectado pide información, la enviamos, por indicación del creador, a ese asistente y a la empresa que lo ofrece. Esa empresa trata la información según sus propios términos y su propia política de privacidad. Si le compras a un creador o eres miembro de su membresía VIP, esto puede incluir información sobre ti, como se describe a continuación.",
+            "Cuando un asistente conectado pide información, la enviamos, por indicación del creador, a ese asistente y a la empresa que lo ofrece. Esa empresa trata la información según sus propios términos y su propia política de privacidad y, según el plan y los ajustes que el creador tenga con ella, puede usar la información para sus propios fines, como mejorar sus modelos de IA. Algunas de estas empresas están fuera del Espacio Económico Europeo, incluso en Estados Unidos. Si le compras a un creador o eres miembro de su membresía VIP, esto puede incluir información sobre ti, como se describe a continuación.",
           ],
           subsections: [
             {
@@ -112,6 +112,19 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
                 "Si eres comprador o miembro, puedes preguntarle al creador si usa un asistente conectado, o escribirnos a la dirección de la sección 10 si tienes preguntas sobre tu información.",
               ],
             },
+            {
+              title: "5.5 Base legal",
+              paragraphs: [
+                "Creadores: enviamos su propia información a un asistente porque ellos nos lo piden, como parte del servicio que les prestamos.",
+                "Compradores y miembros: nos basamos en intereses legítimos. El creador tiene interés en gestionar sus ventas y su membresía con las herramientas que elija, y nosotros en ofrecerle esa opción. Limitamos lo que se envía, como se describe en la sección 5.2, para proteger tus intereses.",
+              ],
+            },
+            {
+              title: "5.6 Tu derecho de oposición",
+              paragraphs: [
+                "Si eres comprador o miembro, puedes oponerte en cualquier momento, por motivos relacionados con tu situación particular, a que se envíe tu información al asistente de IA de un creador. Escribe a privacy@hooks.store e indícanos de qué creador se trata. Dejaremos de enviarla, salvo que podamos demostrar motivos legítimos imperiosos que prevalezcan sobre tus intereses, derechos y libertades, o que la necesitemos para reclamaciones legales. Te responderemos en el plazo de un mes. Es gratis.",
+              ],
+            },
           ],
         },
         {
@@ -129,6 +142,7 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             "Solicitar la eliminación de tus datos.",
             "Oponerte al procesamiento de tus datos.",
             "Portabilidad de datos.",
+            "Presentar una reclamación ante una autoridad de protección de datos: en Irlanda, la Data Protection Commission (dataprotection.ie), o la del lugar donde vives o trabajas.",
           ],
         },
         {
@@ -317,6 +331,27 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           title: "9. Privacidad y Datos Personales",
           paragraphs: [
             "El tratamiento de datos personales se rige por la Política de Privacidad de hooks.store, conforme al Reglamento General de Protección de Datos (RGPD) de la Unión Europea y demás normativas aplicables.",
+          ],
+          subsections: [
+            {
+              title: "9.1 Asistentes de IA conectados por el Creador",
+              paragraphs: [
+                "El Creador puede conectar un asistente de IA a su cuenta, donde esta función esté disponible. Al aprobar una conexión, el Creador indica a hooks.store que envíe a ese asistente la información que solicite y que realice las acciones que solicite, dentro de los permisos que el Creador haya elegido. El Creador:",
+              ],
+              items: [
+                "Es responsable de los asistentes que conecta, de los permisos que les da y de las acciones que esos asistentes realizan en su cuenta, como si las hubiera realizado él mismo.",
+                "Decide para qué y cómo usa la información de los Usuarios con el asistente, y debe cumplir las leyes de protección de datos que se le apliquen, incluido informar a los Usuarios cuando corresponda.",
+                "Debe revisar los términos y ajustes de la empresa que ofrece el asistente, incluido si usa la información para entrenar sus modelos, y tener con esa empresa los acuerdos que exija la ley.",
+                "Debe dejar de usar con el asistente la información de un Usuario que se haya opuesto válidamente.",
+                "Puede cambiar los permisos o desconectar el asistente en cualquier momento.",
+              ],
+            },
+            {
+              title: "",
+              paragraphs: [
+                "La empresa que ofrece el asistente es independiente de hooks.store. hooks.store puede limitar o desactivar los asistentes conectados para proteger a los Usuarios, a los Creadores o a la Plataforma.",
+              ],
+            },
           ],
         },
         {
@@ -602,7 +637,7 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           title: "5. AI Assistants Connected by Creators",
           paragraphs: [
             "Where this feature is available, creators can connect an AI assistant to their Hooks account, such as Claude (Anthropic), ChatGPT (OpenAI), Perplexity (Perplexity AI), or a coding assistant on their own computer. An assistant is connected only if the creator approves it while signed in. The creator chooses what it may read or change, can edit those permissions in their account, and can disconnect it at any time.",
-            "When a connected assistant asks for information, we send it, at the creator's direction, to that assistant and the company that provides it. That company handles the information under its own terms and privacy policy. If you buy from a creator or are a member of their VIP membership, this may include information about you, as described below.",
+            "When a connected assistant asks for information, we send it, at the creator's direction, to that assistant and the company that provides it. That company handles the information under its own terms and privacy policy, and depending on the creator's plan and settings with it, may use the information for its own purposes, such as improving its AI models. Some of these companies are outside the European Economic Area, including in the United States. If you buy from a creator or are a member of their VIP membership, this may include information about you, as described below.",
           ],
           subsections: [
             {
@@ -637,6 +672,19 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
                 "If you are a buyer or member, you can ask the creator whether they use a connected assistant, or write to us at the address in section 10 with questions about your information.",
               ],
             },
+            {
+              title: "5.5 Legal basis",
+              paragraphs: [
+                "Creators: we send their own information to an assistant because they ask us to, as part of the service we provide to them.",
+                "Buyers and members: we rely on legitimate interests. The creator has an interest in managing their sales and membership with the tools they choose, and we have an interest in offering them that option. We limit what is sent, as described in section 5.2, to protect your interests.",
+              ],
+            },
+            {
+              title: "5.6 Your right to object",
+              paragraphs: [
+                "If you are a buyer or member, you can object at any time, for reasons related to your situation, to your information being sent to a creator's AI assistant. Write to privacy@hooks.store and tell us which creator it concerns. We will stop sending it unless we can show compelling legitimate grounds that override your interests, rights, and freedoms, or need it for legal claims. We will reply within one month. This is free.",
+              ],
+            },
           ],
         },
         {
@@ -654,6 +702,7 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
             "Request deletion of your data.",
             "Object to the processing of your data.",
             "Data portability.",
+            "Complain to a data protection authority: in Ireland, the Data Protection Commission (dataprotection.ie), or the one where you live or work.",
           ],
         },
         {
@@ -842,6 +891,27 @@ const LEGAL_COPY: Record<SupportedLocale, LegalCopy> = {
           title: "9. Privacy and Personal Data",
           paragraphs: [
             "The processing of personal data is governed by the hooks.store Privacy Policy, in accordance with the European Union General Data Protection Regulation (GDPR) and other applicable regulations.",
+          ],
+          subsections: [
+            {
+              title: "9.1 AI assistants connected by the Creator",
+              paragraphs: [
+                "The Creator may connect an AI assistant to their account, where this feature is available. By approving a connection, the Creator instructs hooks.store to send that assistant the information it requests and to carry out the actions it requests, within the permissions the Creator has chosen. The Creator:",
+              ],
+              items: [
+                "Is responsible for the assistants they connect, the permissions they give, and the actions those assistants take in their account, as if the Creator had taken them.",
+                "Decides why and how they use information about Users with the assistant, and must comply with the data protection laws that apply to them, including informing Users where required.",
+                "Must review the terms and settings of the company that provides the assistant, including whether it uses the information to train its models, and have the agreements with that company that the law requires.",
+                "Must stop using a User's information with the assistant when that User has validly objected.",
+                "May change the permissions or disconnect the assistant at any time.",
+              ],
+            },
+            {
+              title: "",
+              paragraphs: [
+                "The company that provides the assistant is independent of hooks.store. hooks.store may limit or switch off connected assistants to protect Users, Creators, or the Platform.",
+              ],
+            },
           ],
         },
         {
